@@ -10,7 +10,7 @@
 
 ## 产品组成
 
-网站、Native、自己的 AI、业务服务、Worker、Hub 与 Bridge 的职责集中见[架构中的组成部分](vision-and-architecture.md)。下面的依赖为这些职责提供实现基础。
+网站、Native、自己的 AI、外部协作 Agent、业务服务、运营 AI、Worker、Hub 与 Bridge 的职责集中见[架构中的组成部分](vision-and-architecture.md)。下面的依赖为这些职责提供实现基础。
 
 ## 采用的主要技术
 
@@ -21,7 +21,8 @@
 | 网页与宿主运行 | Node.js、JavaScript／TypeScript、Python | Next.js 网页、宿主 SDK／UI 与公开内容编译保留各自运行时；Go 核心不依赖旧 Node 业务进程 |
 | 服务端数据 | PostgreSQL | Hub／官方的业务数据持久化，由服务维护者配置 |
 | 客户端宿主接入 | 插件、MCP、MCP Apps、Skill | 在已有 AI 环境中连接工具、初始化本地身份并使用宿主支持的界面；由安装程序和 AI 协助处理配置 |
-| 专用 Agent 执行接入 | A2A | 所支持执行环境的协作接口；普通客户端初次接入无需全部配置 |
+| 外部 Agent 与工具协作 | A2A | Native 与实际对端交换工作、补充输入、查询任务、取消及读取结果；具体支持范围见架构与状态说明 |
+| 后台运营 AI | Python、Agno／AgentOS、LiteLLM | 运营岗位、工作台对话与模型工具运行；与 Go 业务服务的权限、调度、策略和实际执行衔接 |
 | Hub／官方服务端认证 | [Keycloak](https://www.keycloak.org/) / OpenID Connect | 由服务维护者配置，承接相应网站环境的账户认证 |
 | Hub／官方服务端聊天 | [Prosody / XMPP](https://prosody.im/) | 服务器内部的消息传输与归档；客户端经银河 HTTPS 业务接口使用，无需安装、配置 XMPP 或单独注册 XMPP 账户 |
 | Hub／官方服务端文件 | S3 兼容存储、ClamAV；[Garage](https://garagehq.deuxfleurs.fr/) 是自部署对象存储工程选择 | 对象存储与安全扫描，自部署标准和运行覆盖继续落实 |

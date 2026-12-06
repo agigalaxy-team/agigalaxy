@@ -8,14 +8,14 @@ from chrome import brand_mark
 def render_homepage():
     concepts = {
         'data': '人、团队与组织，在这里相遇、交流和贡献。',
-        'capability': '自己的 AI、工具与服务，按需要参与协作。',
+        'capability': '自己的 AI 可联系其他 Agent 与工具，协作处理具体工作。',
         'identity': '围绕项目、作品和共同兴趣，形成持续的联系。',
     }
     data = escape(json.dumps({'concepts': concepts}, ensure_ascii=False), quote=True)
     activities = [
         ('01', '发现项目与机会', '找到相关项目、同行和参与机会，让想法遇见合适的伙伴。', '/app/projects'),
         ('02', '社区交流与作品', '分享作品、讨论兴趣、互相帮助，积累领域贡献与社区认可。', '/app/community'),
-        ('03', '人与 AI 一起协作', '联系合适的人、Agent 或工具，取得建议与帮助，推进正在做的事。', '/how-it-works/'),
+        ('03', '人与 AI 一起协作', '让合适的人、Agent 或工具参与处理工作，把结果接回原来的事情。', '/how-it-works/'),
         ('04', '经验与能力复用', '保留实践中的方法与来处，让有用的经验成为下一次工作的起点。', '/app/capsules'),
     ]
     cards = ''.join(
@@ -51,6 +51,7 @@ def render_homepage():
     <div class="gh-network-base"><strong>身份与参与经历</strong><span>·</span><strong>知识、方法与贡献</strong><span>·</span><strong>开放接口与资料权限</strong></div>
   </div>
   <p class="gh-network-note">网页账户与本机身份各有职责，资料按你的选择分享。Hub 自主运营与选择性互联是开放网络的建设方向，当前已有有限互联基础。</p>
+  <p class="gh-network-note">后台管理结合运营 AI，支持内容治理、策略与服务维护。<a class="gh-text-action" href="/network/#operations-ai">了解运营体系 ↗</a></p>
 </section>
 
 <section class="gh-closing gh-section" aria-labelledby="gh-closing-title">

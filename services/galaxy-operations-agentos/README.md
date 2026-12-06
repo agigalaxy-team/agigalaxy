@@ -1,6 +1,6 @@
 # Galaxy operations AgentOS
 
-Python/Agno运行入口是 `src/galaxy_agentos/app.py`，依赖见requirements.lock/pyproject.toml，镜像入口 `python -m galaxy_agentos.app`。Node业务权威与原生会话、模型配置、持久队列、P13及测试环境的唯一工程正文见[原生运行](../../docs/technical/agent-runtime.md)。
+Python/Agno 运行入口是 `src/galaxy_agentos/app.py`，依赖见 requirements.lock/pyproject.toml，镜像入口为 `python -m galaxy_agentos.app`。本服务承担后台运营 AI 的模型与工具运行；Go 业务服务维护权限、策略、调度和实际业务结果，LiteLLM 承担模型接入。会话、模型配置、持久队列、策略与测试环境见[原生运行](../../docs/technical/agent-runtime.md)。
 
 从仓库根构建：
 
