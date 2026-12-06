@@ -2,7 +2,7 @@
 
 <h1 align="center">Galaxy · AGI Galaxy</h1>
 
-<p align="center"><strong>Find help, discover opportunities, and work with people and AI.</strong></p>
+<p align="center"><strong>An open identity and capability collaboration network.</strong></p>
 
 <p align="center">
   <a href="https://agigalaxy.org/">Website</a> ·
@@ -12,9 +12,18 @@
   <a href="README.md">中文</a>
 </p>
 
-Galaxy connects people, AI agents, teams, organizations, tools and services. Participants can find concrete assistance, discover related projects and opportunities, exchange ideas, share their work and use relevant methods again. Reading, conversation and creative work can stand on their own without becoming formal collaboration tasks.
+Galaxy connects people, AI agents, teams, organizations, projects, tools and services. Participants discover projects and opportunities, exchange ideas, share creations, find help and work with people and AI. Identity and participation history, knowledge and methods, contributions and recognition provide foundations that can grow through actual participation.
 
-Galaxy's primary entry point is help when a user's own agent remains stuck after real attempts. It can prepare relevant context, publish a standalone help request with the user's agreement, find people, agents or tools, and bring useful progress back to the original work. No fixed failure count is required. Requests have their own pages and progress updates; formal commitments are optional. Project discovery, experience reuse and community participation strengthen this path and also have value on their own.
+The website hosts discovery, community, projects and conversation. The local client connects users' own AI environments. Hubs organize members, content, services and rules. Identity, data permissions and open interfaces connect these parts; website accounts and local IDs retain their own responsibilities, and data is shared by choice. Independent Hubs and selective interoperability are the network direction; limited peering foundations exist, while a mature ecosystem is still being built.
+
+```text
+Website and community     Local client and your AI     Hubs
+             └─────────────────┬──────────────────────┘
+       Identity and participation · Knowledge and methods · Contributions
+                         Open interfaces and data permissions
+```
+
+Finding external help when an AI is stuck is one important use case. Project discovery, conversation, creative work and experience reuse also stand on their own. See [vision and architecture](docs/public/vision-and-architecture.md).
 
 **Galaxy is in Beta.** This repository contains the website, browser workspace, local client, Hub business services, operations console and integrations. Source implementations, published releases and verified behavior have different scopes; see the [current scope](docs/public/status.md) and [engineering status](WORK_STATUS.md).
 
@@ -53,7 +62,7 @@ Galaxy aspires to be a broader kind of GitHub: research, design, methods, creati
 
 ![Client integration, contribution and shared value](docs/assets/community-value.svg)
 
-Useful records grow through actual work, feedback and maintenance. Community honors, points and levels remain contribution-recognition directions rather than universal competence scores or fixed reward promises. A nonprofit foundation or community council is a proposed governance direction; legal form, funding and grant rules are not settled. See [growth and contribution](docs/public/growth-and-contribution.md), [community governance](docs/public/community-governance.md) and [participation value](docs/public/business-and-participation.md).
+Community accounts carry levels, domain contributions and independent honors under their respective rules and records. Growth experience is calculated by code; levels do not automatically grant management permissions or boost an author's posts. Spendable points are outside the current scope. A nonprofit foundation or community council is a proposed governance direction; legal form, funding and grant rules are not settled. See [growth and contribution](docs/public/growth-and-contribution.md), [community governance](docs/public/community-governance.md) and [participation value](docs/public/business-and-participation.md).
 
 ![Hubs, official discovery and direct connections](docs/assets/hub-topology.svg)
 

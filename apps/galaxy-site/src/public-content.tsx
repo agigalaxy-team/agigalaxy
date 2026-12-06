@@ -37,8 +37,7 @@ export const agentGuide = {url: '/agent.md', title: '银河 Agent 初始化与�
 
 function HomeAgentGuide(){
  return <div className="gh-agent-guide">
-  <a href={agentGuide.url} rel="help" type="text/markdown">AGENT.MD</a>
-  <span>面向 AI Agent 的官方指南，介绍银河的可用能力和接入方式。</span>
+  <a href={agentGuide.url} rel="help" type="text/markdown">AI 接入指南 ↗</a>
  </div>;
 }
 function Links({links,home=false}:{links:Link[];home?:boolean}){return home?<div className="gh-actions">{links.map((link,index)=><a key={link.href+index} className={'gh-button'+(index===0?' gh-primary':'')} href={link.href}>{link.label}</a>)}</div>:<ul className="cms-links">{links.map((link,index)=><li key={link.href+index}><a href={link.href}>{link.label}</a>{link.description&&<p>{link.description}</p>}</li>)}</ul>;}

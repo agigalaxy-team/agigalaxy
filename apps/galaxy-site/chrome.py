@@ -91,7 +91,7 @@ def page(path, title, description, body):
         '<span>银河 <span class="brand-divider" aria-hidden="true">/</span> <small>GALAXY</small></span></a>'
     )
     footer_links = ''.join(link(url, label) for url, label in [
-        ('/how-it-works/', '关于银河'), ('/network/', '开放网络'), ('/docs/', '文档'),
+        ('/how-it-works/', '怎样参与'), ('/network/', '开放网络'), ('/docs/', '文档'),
         ('/privacy/', '隐私与数据'), ('/status/', '版本信息')
     ])
     continue_links = ''.join(link(url, label) for url, label in [
@@ -103,14 +103,14 @@ def page(path, title, description, body):
     footer = (f'<footer class="site-footer"><div class="shell footer-grid">{brand}<nav aria-label="银河说明">{content_slot("footer-links", footer_links)}</nav></div>\n'
               f'<div class="shell footer-continue"><span>继续使用</span><nav aria-label="个人与工作入口">{continue_links}</nav></div>\n'
               '<div class="shell footer-bottom"><span>© 2026 银河 · GALAXY NETWORK · <a href="/open-source/">源码与许可</a></span>\n<span>'
-              + ('交互示例中的资料、身份与回答均为预设内容。' if is_home else '从真实工作出发，由你决定下一步。')
+              + '开放的身份与能力协作网络。'
               + '</span></div>\n</footer>')
     header = ''
     rail = ''
     if is_home:
         nav = ''.join(
             f'<a href="{url}">{label}</a>'
-            for url, label in [('/app/', '发现'), ('/app/community', '社区'), ('/app/account?section=access', '接入与 AI')]
+            for url, label in [('/app/', '发现'), ('/app/community', '社区'), ('/app/projects', '项目'), ('/network/', '开放网络')]
         )
         header = (f'<header class="site-header"><div class="shell header-inner">{brand}'
                   f'<nav aria-label="主要功能">{nav}</nav><div class="header-actions"><a class="site-enter" href="/app/">进入银河</a></div></div></header>')

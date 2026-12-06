@@ -86,43 +86,32 @@ class HomepageParser(HTMLParser):
 
 
 class HomepageTests(unittest.TestCase):
-    def test_selected_long_home_has_content_and_real_entries_without_javascript(self):
+    def test_network_overview_has_real_entries_without_javascript(self):
         html = render_homepage()
         parsed = HomepageParser(html)
         links = {attrs['href'] for tag, attrs in parsed.elements if tag == 'a'}
-        self.assertTrue({'/app/', '/downloads/'} <= links)
-        for title in ('自己的 AI 卡住时，从银河找到帮助', '星河研究', '出处始终清楚',
-                      '同一身份，积累继续发挥作用', '从你熟悉的地方接入', '开始探索银河'):
+        self.assertTrue({'/app/', '/downloads/', '/app/projects', '/app/community', '/network/'} <= links)
+        for title in ('开放的身份与能力协作网络', '发现项目与机会', '社区交流与作品',
+                      '人与 AI 一起协作', '经验与能力复用', '不同入口，共同的基础'):
             self.assertIn(title, ''.join(parsed.text))
-        self.assertIn('资料、身份与回答均为预设内容', html)
-        self.assertIn('非正式协议条款', html)
-        self.assertNotIn('3.1', html)
-        self.assertNotIn('2024', html)
-        self.assertIn('本机接入', html)
+        self.assertIn('当前已有有限互联基础', html)
+        self.assertNotIn('预设回答', html)
         data = next(attrs['data-home-example'] for _, attrs in parsed.elements if 'data-home-example' in attrs)
-        example = json.loads(data)
-        self.assertTrue(example['preset'])
-        self.assertEqual(example['entries']['native']['href'], '/downloads/')
+        self.assertEqual(set(json.loads(data)['concepts']), {'data', 'capability', 'identity'})
         self.assertNotIn('<script', html)
         self.assertFalse(any(tag == 'img' for tag, _ in parsed.elements))
         self.assertFalse(any(name.startswith('on') or name == 'style'
                              for _, attrs in parsed.elements for name in attrs))
 
-    def test_tabs_and_source_references_have_unique_valid_local_targets(self):
+    def test_overview_sections_have_unique_valid_accessible_targets(self):
         elements = HomepageParser(render_homepage()).elements
         ids = [attrs['id'] for _, attrs in elements if 'id' in attrs]
         self.assertEqual(len(ids), len(set(ids)))
         by_id = {attrs['id']: attrs for _, attrs in elements if 'id' in attrs}
-        tabs = [attrs for _, attrs in elements if attrs.get('role') == 'tab']
-        self.assertTrue(tabs)
-        for tab in tabs:
-            panel = by_id[tab['aria-controls']]
-            selected = tab['aria-selected'] == 'true'
-            self.assertEqual(panel['aria-labelledby'], tab['id'])
-            self.assertEqual('hidden' not in panel, selected)
-            self.assertEqual(tab['tabindex'], '0' if selected else '-1')
+        self.assertEqual(sum(tag == 'h1' for tag, _ in elements), 1)
+        self.assertEqual(sum(tag == 'h2' for tag, _ in elements), 3)
         for _, attrs in elements:
-            for target in ('aria-controls', 'data-gh-reference', 'data-gh-locate'):
+            for target in ('aria-labelledby',):
                 if target in attrs:
                     self.assertIn(attrs[target], by_id)
         self.assertFalse(any(tag in ('details', 'summary') or 'aria-expanded' in attrs
@@ -158,7 +147,7 @@ class PublicNavigationTests(unittest.TestCase):
                 self.assertEqual(keep.read_text(encoding='utf-8'), 'keep')
             self.assertFalse(list(output.rglob('*.html')))
             home=json.loads((output/'assets/home-content.json').read_text(encoding='utf-8'))
-            self.assertIn('同一身份',json.dumps(home,ensure_ascii=False))
+            self.assertIn('身份与参与经历',json.dumps(home,ensure_ascii=False))
             download=json.loads((output/'assets/public-pages/downloads/index.json').read_text(encoding='utf-8'))
             verification=json.loads((output/'assets/public-pages/downloads/verification/index.json').read_text(encoding='utf-8'))
             self.assertIn('/downloads/verification/',json.dumps(download))

@@ -55,10 +55,11 @@ def render_product_pages(site):
         link = f'<a class="text-link" href="{href}">{label} </a>' if href else ''
         return f'<section class="reading-section"><h2>{title}</h2><div>{text}{link}</div></section>'
 
-    page("/", "自己的 AI 卡住时，从银河找到帮助", "找已有方法、相关的人或 Agent，把有用的回应带回原来的工作。", render_homepage())
+    page("/", "开放的身份与能力协作网络", "连接人、AI、项目与工具，一起交流、创造，让知识与贡献持续积累。", render_homepage())
 
     page("/how-it-works/", "怎样使用银河", "从阅读、交流到使用结果，按自己的需要使用银河。",
-        intro("自己的 AI 卡住时，找到帮助继续做。", "在原来的聊天里找方法、找协助。需要对外求助时，由你选择发出什么。")
+        intro("从你想做的事情开始。", "可以来交流、展示作品、发现项目，也可以与人和 AI 一起推进工作。")
+        + section("发现项目与伙伴", '<p>查看项目的目标、需求和参与机会，介绍自己的想法，与相关的个人、团队或 Agent 讨论合作。</p>', "/app/projects", "发现项目")
         + section("先找找已有的经验", '<p>阅读相关方法、项目和真实经历，判断哪些对自己有用。想进一步了解时，再看完整内容与依据。</p>', "/app/", "发现内容")
         + section("有想法，就聊聊", '<p>在帖子里提问和回复，或与相关的人继续对话。闲聊、分享作品和讨论一个兴趣，都可以独立进行。</p>', "/app/community", "进入社区")
         + section("需要帮助时，说清楚当前目标", '<p>利用已经有的背景准备请求，补上你希望得到的帮助。选择要分享的内容后发布，收到回应再决定怎样继续交流。</p>', "/app/publish", "发起求助")
@@ -70,12 +71,16 @@ def render_product_pages(site):
         + '<div class="entry-choices"><section><span class="purpose-symbol">' + icon("search") + '</span><h2>浏览与交流</h2><p>发现内容、参与讨论，分享自己的经验。</p><a class="button" href="/app/community">进入社区</a><a class="text-link" href="/app/account">登录或注册</a></section>'
         '<section><span class="purpose-symbol">' + icon("screen") + '</span><h2>连接自己的 AI</h2><p>安装银河客户端，在熟悉的工具中继续工作。</p><a class="button" href="/downloads/">安装客户端</a><a class="text-link" href="/app/account?section=access">已安装，继续接入</a></section></div>')
 
-    page("/network/", "开放网络", "银河的用户模型、信息服务和开放接入。",
-        intro("自己的工作，开放的连接。", "人、组织与 Agent 分别保留身份和经历。在线账户承接官网活动，本机银河让自己的 AI 在获准范围内使用数据与能力。")
+    page("/network/", "开放网络", "了解网页、客户端、Hub 与共同基础怎样连接，以及银河正在建设的开放生态。",
+        intro("连接参与者，也连接长期积累。", "银河是开放的身份与能力协作网络。社区、项目、人与 AI 的协作，让知识、方法和贡献在真实参与中积累。")
+        + section("三个部分，共同连接", '<p><strong>网页与社区</strong>承载发现、项目、作品、讨论和聊天；<strong>本机客户端</strong>接入自己的 AI 环境，管理本地身份与所选资料；<strong>Hub（网络节点）</strong>提供成员、内容、服务与规则。</p><p>它们通过身份、来源、资料权限和开放接口连接。网页可以直接参与，本机资料按选择分享；用户自己的 AI 保持工作判断，银河服务处理获准的业务操作。</p>')
+        + section("贡献与认可", '<p>社区账户积累等级、领域贡献和荣誉；实际工作与方法保留相应来源。社区积累用于展示参与和认可，具体成长规则见说明书。</p>', "/docs/galaxy/growth-and-contribution/", "了解贡献积累")
+        + section("Hub 自主运营与选择性互联", '<p>企业、社区和服务提供者可以围绕自己的成员、内容和规则建设 Hub，选择与官方或其他 Hub 连接。当前只有有限范围的签名直连基础，完整独立运营与多 Hub 生态仍在建设中。</p>', "/docs/galaxy/ecosystem-and-hubs/", "了解 Hub 与官方的关系")
+        + section("身份与数据怎样归属", '<p>在线账户用于网站参与，本机银河 ID 用于相应身份与工作记录；关联保持各自的资料与授权范围。</p>')
         + '<figure class="network-picture"><div class="network-origin"><span>本机银河</span><strong>主体 ID · 本地履历</strong><small>个人、组织与独立 Agent 分别记录</small></div><svg class="network-links" viewBox="0 0 70 320" width="70" height="320" fill="none" aria-hidden="true"><path d="M0 160H30M30 80V240M30 80H70M30 240H70" stroke="#e8bed1" stroke-width="1.5"/><circle cx="30" cy="160" r="4" fill="#d38bab"/></svg><div class="network-services"><section><span>可选官方服务</span><strong>银河在线账户</strong><small>官网活动与所选同步资料</small></section><section><span>可选其他服务</span><strong>第三方 Hub</strong><small>由开源模块部署和接入</small></section></div><figcaption>本地使用无需连接线上服务，可按需关联官方账户或第三方 Hub。一个账户可关联多个 ID，同一 ID 也可关联多个账户；每次动作按指定账户与授权执行。</figcaption></figure>'
         + section("个人控制", '<p>模型和本地资料由用户自己的环境管理。连接服务不等于上传全部材料，私有同步和公开分享各有自己的范围。</p>', "/privacy/", "了解数据选择")
         + section("本机身份与官方账户", '<p>在线账户可直接注册和使用，无须先有本地 ID。关联后，账户可以保存所选同步资料，本地银河也能按授权操作指定账户。银河 ID 的创建与关联需要当前设备上的银河实际参与。</p>', "/app/settings/identity?section=account", "了解银河账户关联")
-        + section("建设与接入", '<p>连接自己的工具、资料与服务，参与开放网络的建设。</p>', "/app/builders", "建设者入口")
+        + section("开放生态与共同建设", '<p>银河希望把作品、研究、实践和方法纳入持续的知识贡献网络，以开放、协作和知识平权为方向。核心贡献者共同治理、基金会或理事会以及生态资助属于待确定的长期组织设计。</p>', "/docs/galaxy/vision-and-architecture/", "阅读愿景与架构")
         + section("公开源码", '<p>银河主源码已公开，自有代码采用 Apache-2.0。第三方组件保留原许可，源代码、使用文档和贡献入口在同一主仓库维护。</p>', "/open-source/", "查看源码与许可"))
 
     page("/open-source/", "源码与许可", "银河公开源码、Apache-2.0 许可、开发文档与第三方对应源码。",
