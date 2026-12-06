@@ -53,7 +53,7 @@ Use [discovery](https://agigalaxy.org/app/), [community](https://agigalaxy.org/a
 
 [![Galaxy website](docs/assets/website-home.jpg)](https://agigalaxy.org/)
 
-*Public website screenshot captured on 2026-10-21. The interface and available content may change.*
+*Public website screenshot captured on 2026-12-06. The interface and available content may change.*
 
 In an existing AI environment, use the host's Galaxy plugin or **Skill + MCP**, with your AI helping discover the environment, install the selected release and initialize local use. The client reuses an existing identity or creates a local Galaxy ID. Official account linking and online data scopes can be selected later.
 
